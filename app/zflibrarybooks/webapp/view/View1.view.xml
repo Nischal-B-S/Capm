@@ -1,0 +1,177 @@
+<mvc:View
+    controllerName="zflibrarybooks.controller.View1"
+    xmlns:mvc="sap.ui.core.mvc"
+    xmlns="sap.m"
+    xmlns:t="sap.ui.table"
+>
+    <Page
+        id="page"
+        title="{i18n>title}"
+    >
+        <!-- INPUT FORM -->
+        <HBox class="sapUiSmallMarginTop sapUiSmallMarginBottom">
+            <VBox class="sapUiMediumMarginBegin sapUiSmallMarginEnd">
+                <Label text="Title" />
+                <Input
+                    id="title"
+                    placeholder="Enter Book title"
+                />
+            </VBox>
+
+            <VBox class="sapUiSmallMarginEnd">
+                <Label text="Author" />
+                <Input
+                    id="author"
+                    placeholder="Enter Author name"
+                />
+            </VBox>
+
+            <VBox class="sapUiSmallMarginEnd">
+                <Label text="Price" />
+                <Input
+                    id="price"
+                    placeholder="Enter Price"
+                    type="Number"
+                />
+            </VBox>
+
+            <VBox class="sapUiSmallMarginEnd">
+                <Label text="Stock" />
+                <Input
+                    id="stock"
+                    placeholder="Enter Stock"
+                    type="Number"
+                />
+            </VBox>
+
+            <VBox class="sapUiSmallMarginEnd">
+                <Label text="Location" />
+                <Input
+                    id="location"
+                    placeholder="Enter Location"
+                />
+            </VBox>
+
+            <VBox>
+                <Label text="Genre" />
+                <Input
+                    id="genre"
+                    placeholder="Enter Genre"
+                />
+            </VBox>
+
+            <VBox class="customLargeMarginBegin sapUiSmallMarginEnd">
+                <Button text="Go" icon="sap-icon://search" press="onGopress" type="Success"/>
+            </VBox>
+        </HBox>
+
+        <!-- TABLE -->
+        <t:Table
+            id="idtable"
+            rows="{TabModel>/Datass}"
+            enableBusyIndicator="true"
+            threshold="100"
+            selectionBehavior="Row"
+            selectionMode="Multi"
+            enableSelectAll="true"
+            rowMode="Fixed"
+            rowSelectionChange="onRowSelect"
+            class="sapUiMediumMarginBegin sapUiMediumMarginEnd sapUiMediumMarginTop"
+        >
+            <!-- TOOLBAR -->
+            <t:extension>
+                <OverflowToolbar style="Clear">
+                    <Title text="Master Data" />
+                    <ToolbarSpacer />
+
+                    <Button
+                        text="Add"
+                        icon="sap-icon://add"
+                        press="OnRowAdd"
+                    />
+
+                    <Button
+                        text="Delete"
+                        icon="sap-icon://delete"
+                        press="onDeleteRow"
+                    />
+                </OverflowToolbar>
+            </t:extension>
+
+            <!-- COLUMNS (EDITABLE) -->
+            <t:columns>
+                <t:Column width="15.5rem">
+                    <Label text="Title" />
+                    <t:template>
+                        <Input value="{TabModel>title}" />
+                    </t:template>
+                </t:Column>
+
+                <t:Column width="14rem">
+                    <Label text="Author" />
+                    <t:template>
+                        <Input value="{TabModel>author}" />
+                    </t:template>
+                </t:Column>
+
+                <t:Column width="10rem">
+                    <Label text="Price" />
+                    <t:template>
+                        <Input
+                            value="{TabModel>price}"
+                            type="Number"
+                        />
+                    </t:template>
+                </t:Column>
+
+                <t:Column width="8rem">
+                    <Label text="Stock" />
+                    <t:template>
+                        <Input
+                            value="{TabModel>stock}"
+                            type="Number"
+                        />
+                    </t:template>
+                </t:Column>
+
+                <t:Column width="12rem">
+                    <Label text="Location" />
+                    <t:template>
+                        <Input value="{TabModel>location}" />
+                    </t:template>
+                </t:Column>
+
+                <t:Column width="13.99rem">
+                    <Label text="Genre" />
+                    <t:template>
+                        <Input value="{TabModel>genre}" />
+                    </t:template>
+                </t:Column>
+            </t:columns>
+        </t:Table>
+
+        <!-- FOOTER (CORRECT SAPUI5 WAY) -->
+        <footer>
+            <OverflowToolbar>
+
+                <ToolbarSpacer />
+                <Button
+                    text="Update"
+                    type="Attention"
+                    icon="sap-icon://upload"
+                    press="onUpdate"
+                    class="sapUiTinyMarginEnd"
+
+                />
+
+                <Button
+                    text="Save"
+                    type="Emphasized"
+                    icon="sap-icon://save"
+                    press="onSave"
+                    class="sapUiMediumMarginEnd"
+                />
+            </OverflowToolbar>
+        </footer>
+    </Page>
+</mvc:View>
